@@ -1,0 +1,27 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+
+}
+h1 {
+    font-size: 3rem;
+    text-align: center;
+}
+h2 {
+    font-size: 2rem;
+    text-align: center;
+}
+.search-form {
+    max-width: 500px;
+    height: 20px;
+    margin-left: 40px;
+    margin-top: 60px;
+}
+.search-button button  {
+    width: 70px;
+    height: 20px;
+    margin-left: 50px;
+    margin-top: 40px;
+    background-color: darkgreen;
+    color: #FFFFFF;
+}
