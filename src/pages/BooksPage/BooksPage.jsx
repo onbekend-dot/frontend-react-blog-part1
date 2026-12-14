@@ -1,10 +1,8 @@
 
-import { Routes, Route } from "react-router-dom";
-import { Link } from "react-router-dom";
-import { useParams } from 'react-router-dom';
-import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import DropDownHomePage from "/src/pages/components/DropDownHomePage.jsx";
+import "/src/pages/BooksPage/BooksPage.css";
+import "./BooksPage.css";
 
 const  newBook = {
     "title": "Wat gebruiker heeft ingevuld",
@@ -47,7 +45,8 @@ function BooksPage() {
             console.error(e);
         }
     }
-    async function postData(endpoint){
+
+    async function postData(endpoint) {
         try {
             const response = await axios.post(
                 endpoint,
@@ -63,11 +62,12 @@ function BooksPage() {
                 }
             );
             console.log(response.data);
-        }  catch (e) {
-                console.error(e);
-            }
+        } catch (e) {
+            console.error(e);
+        }
     }
-    async function deleteData(endpoint){
+
+    async function deleteData(endpoint) {
         try {
             const response = await axios.delete(
                 endpoint,
@@ -83,11 +83,12 @@ function BooksPage() {
                 }
             );
             console.log(response.data);
-        }  catch (e) {
+        } catch (e) {
             console.error(e);
         }
     }
-    async function updateData(endpoint){
+
+    async function updateData(endpoint) {
         try {
             const response = await axios.put(
                 endpoint,
@@ -104,86 +105,95 @@ function BooksPage() {
                 }
             );
             console.log(response.data);
-        }  catch (e) {
+        } catch (e) {
             console.error(e);
         }
     }
-    return (
-        <>
-            <div className="get-button">
-            <button type="button"
-                    style={{
-                        h1: "BooksPage",
-                        height: "30px",
-                        width: "20%",
-                        backgroundColor: "blue",
-                    }}
-                    onClick={() =>getData(
-                        "https://novi-backend-api-wgsgz.ondigitalocean.app/api/books",)}>Haal posts op
-
-            </button>
-            </div>
-            <div className="get-button">
-                <button type="button"
-                        style={{
-                            height: "30px",
-                            width: "20%",
-                            backgroundColor: "blue",
-                        }}
-                        onClick={() =>getData(
-                            "https://novi-backend-api-wgsgz.ondigitalocean.app/api/books/6",)}
-                >Haal posts met id6 op
-
-                </button>
-            </div>
-
-    <div className="post-button">
-        <button type="button"
-                style={{
-
-                    height: "30px",
-                    width: "20%",
-                    backgroundColor: "green",
-                }}
-                onClick={() =>postData(
-                    "https://novi-backend-api-wgsgz.ondigitalocean.app/api/books",
-                    postData)}
-        >file toevoegen
-        </button>
-    </div>
 
 
-    <div className="delete-button">
-        <button type="button"
-                style={{
-                    height: "30px",
-                    width: "20%",
-                    backgroundColor: "red",
-                }}
-                onClick={() =>deleteData(
-                    "https://novi-backend-api-wgsgz.ondigitalocean.app/api/books/16",
-                    deleteData)}
-        >post 16 verwijderen
 
-        </button>
-    </div>
-            <div className="put-button">
-                <button type="button"
-                        style={{
-                            height: "30px",
-                            width: "20%",
-                            backgroundColor: "blue",
-                        }}
-                        onClick={() =>updateData(
-                            "https://novi-backend-api-wgsgz.ondigitalocean.app/api/books/1",
-                            updateData)}
-                >post subtitel wijzigen
+        return (
+            <>
+                <h1>BooksPage</h1>
+                <div className="dropdown-content">
+                    <DropDownHomePage/>
+                </div>
+                <h1>zoekveld</h1>
 
-                </button>
-            </div>
-        </>
-    );
 
+
+                <div className="get-button">
+                    <button type="button"
+                            style={{
+                                h1: "BooksPage",
+                                height: "30px",
+                                width: "20%",
+                                backgroundColor: "blue",
+                            }}
+                            onClick={() => getData(
+                                "https://novi-backend-api-wgsgz.ondigitalocean.app/api/books",)}>Haal posts op
+
+                    </button>
+                </div>
+                <div className="get-button">
+                    <button type="button"
+                            style={{
+                                height: "30px",
+                                width: "20%",
+                                backgroundColor: "blue",
+                            }}
+                            onClick={() => getData(
+                                "https://novi-backend-api-wgsgz.ondigitalocean.app/api/books/6",)}
+                    >Haal posts met id6 op
+
+                    </button>
+                </div>
+
+                <div className="post-button">
+                    <button type="button"
+                            style={{
+
+                                height: "30px",
+                                width: "20%",
+                                backgroundColor: "green",
+                            }}
+                            onClick={() => postData(
+                                "https://novi-backend-api-wgsgz.ondigitalocean.app/api/books",
+                                )}
+                    >file toevoegen
+                    </button>
+                </div>
+
+
+                <div className="delete-button">
+                    <button type="button"
+                            style={{
+                                height: "30px",
+                                width: "20%",
+                                backgroundColor: "red",
+                            }}
+                            onClick={() => deleteData(
+                                "https://novi-backend-api-wgsgz.ondigitalocean.app/api/books/16",
+                                deleteData)}
+                    >post 16 verwijderen
+
+                    </button>
+                </div>
+                <div className="put-button">
+                    <button type="button"
+                            style={{
+                                height: "30px",
+                                width: "20%",
+                                backgroundColor: "blue",
+                            }}
+                            onClick={() => updateData(
+                                "https://novi-backend-api-wgsgz.ondigitalocean.app/api/books/1",
+                                updateData)}
+                    >post subtitel wijzigen
+
+                    </button>
+                </div>
+            </>
+        );
 }
-
 export default BooksPage;

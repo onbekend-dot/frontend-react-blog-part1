@@ -1,55 +1,52 @@
-import DropDownHomePage from "/src/pages/components/DropDownHomePage.jsx";
-import posts from "/src/pages/Blogpost/data.json";
-import { useParams } from 'react-router-dom';
-import { Link } from "react-router-dom";
-//import FormatData from "/src/helpers/data/FormatData.jsx";
-import SearchPage from "/src/pages/Searchpage/SearchPage.jsx";
-import { useNavigate } from "react-router-dom";
+//import DropDownHomePage from "/src/pages/components/DropDownHomePage.jsx";
+
+//opdracht 2 en 3
+
 import {useState} from "react";
-import "./Overzichts.css";
+import "./OverzichtsPagina.css";
+import { useEffect } from "react";
+import axios from "axios";
+
+
+
 function OverzichtsPagina() {
-         const [searchTerm, setSearchTerm] = useState("");
-    const { zoekterm } = useParams();
+    const [posts, setPosts] = useState([]);
 
-    const filteredPosts = posts.filter((post) =>
-        post.title.toLowerCase().includes((searchTerm || "").toLowerCase())
-    //*   post.author.toLowerCase().includes(searchTerm || "").toLowerCase()) *//
-    );
-    console.log(posts.title);
+    async function getData() {
+        try {
+            const response = await axios.get(
+                "https://novi-backend-api-wgsgz.ondigitalocean.app/api/books/2",
+                {
+                    headers: {
+                        "accept": "*/*",
+                        "novi-education-project-Id": "d972e0bf-451c-44f7-ab9d-f29deda38dea",
+                        "Authorization": "Bearer d972e0bf-451c-44f7-ab9d-f29deda38dea",
+                        "content-type": "application/json",
+                    }
+                }
+            );
+            console.log(response.data);
 
-    console.log(filteredPosts);
-    console.log(zoekterm);
+            setPosts(response.data);
+        } catch (error) {
+            console.error(error);
+        }
+    }
+
+    useEffect(() => {
+        getData();
+    }, []);
+
     return (
         <>
-        <h1>Overzichts Pagina</h1>
-            <div className="dropdown-content">
-                <DropDownHomePage />
-            </div>
-
-            <input
-                type="text"
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                placeholder="Search..."
-                />
-        {filteredPosts.map((post) => (
-            <p key={post.id}>{post.title}</p>
-        ))}
-               <h2>Zoekterm</h2>
-              {filteredPosts.map((post) => (
+            <h1>overzichtspagina</h1>
+            {posts?.map((post) => (
                 <article key={post.id}>
-                    <h3>totaal aantal blogs{`${posts.length}`}</h3>
-              <h2> <Link to={`/posts/${post.id}`} >{post.title}
-                    </Link></h2>
-                    <h2>{`${post.title} ${post.author} ${post.comments} reacties ${post.shares} - keer gedeeld`} </h2>
+                    <h2>{post.title}</h2>
                 </article>
             ))}
-
-
-     </>
+        </>
 
     );
-
 }
-
 export default OverzichtsPagina;
