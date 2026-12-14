@@ -1,5 +1,5 @@
 import DropDownHomePage from "/src/pages/components/DropDownHomePage.jsx";
-
+import "./Nieuwepost.css";
 
 function NieuwePostPagina() {
 
@@ -24,25 +24,5 @@ function NieuwePostPagina() {
     );
 
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 export default NieuwePostPagina;

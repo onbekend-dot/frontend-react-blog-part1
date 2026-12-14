@@ -1,23 +1,22 @@
-import { useState } from "react";
+import {useEffect, useState} from "react";
 import './SearchPage.css';
-//import { Routes, Route } from "react-router-dom";
-//import Home from "/src/pages/Homepage/Homepage.jsx";
-//import OverzichtsPagina from "/src/pages/Overzichtspagina/OverzichtsPagina.jsx";
 import "/src/pages/SearchPage/SearchPage.css";
-//import DropDownHomePage from "/src/pages/components/DropDownHomePage.jsx";
-//import App from "../../App.jsx";
-//import { Link } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
+import DropDownHomePage from "../components/DropDownHomePage.jsx";
+import axios from "axios";
+
+
   function SearchPage() {
+    //  const [posts, setPosts] = useState([]);
       const [searchTerm, setSearchTerm] = useState("");
       const [state, setState] = useState("");
-      const navigate = useNavigate();
+    //  const navigate = useNavigate();
       const [message, setMessage] = useState("");
-      //  const [title, setTitle] = useState("");
-       const [author, setAuthor] = useState("");
+   //   const [books, setBooks] = useState("");
+       //const [author, setAuthor] = useState("");
       //   const [subTitel, setSubtitel] = useState("");
-
-
+   const[data, setData] = useState("");
+const [config, setConfig] = useState({});
 
       function handleChange(evt) {
           const {name, value} = evt.target;
@@ -29,19 +28,38 @@ import { useNavigate } from "react-router-dom";
       }
 
 
-      function handleSubmit(evt) {
+      async function handleSubmit(evt) {
           evt.preventDefault();
-          navigate(`/overzichtsPagina/${searchTerm}`);
-          console.log(searchTerm);
-          console.log(message);
+          try {
+              const response = await axios.post(
+                  "https://novi-backend-api-wgsgz.ondigitalocean.app/api/books/",
 
-          console.log(state);
+
+                  {
+                      headers: {
+                          "accept": "*/*",
+                          "novi-education-project-Id": "d972e0bf-451c-44f7-ab9d-f29deda38dea",
+                          "Authorization": "Bearer d972e0bf-451c-44f7-ab9d-f29deda38dea",
+                      }
+                  }
+              );
+
+              {/*    navigate(`/overzichtsPagina/${searchTerm}`);vraag deel 1*/
+              }
+              console.log(response.data);
+          } catch (error) {
+              console.error(error);
+          }
       }
 
 
 
       return (
           <>
+              <div className="dropdown-content">
+                  <DropDownHomePage />
+              </div>
+
               <h1>zoekveld</h1>
               <form className="search-Form" onSubmit={handleSubmit}>
                   <article className="search-page">
@@ -59,7 +77,6 @@ import { useNavigate } from "react-router-dom";
                       <input
                           title="author"
                           type="text"
-                          required
                           value={state.author}
                           onChange={handleChange}
                       />
@@ -69,7 +86,6 @@ import { useNavigate } from "react-router-dom";
                       <input
                           title="Message"
                           type="text"
-                          required
                           minLength={3}
                           maxLength={2000}
                           value={message}
@@ -78,7 +94,7 @@ import { useNavigate } from "react-router-dom";
                   </article>
                   <article className="button">
                       <form onSubmit={handleSubmit}></form>
-                      <button type="submit">Submit</button>
+                      <button type="submit">Zoeken</button>
                   </article>
               </form>
 
